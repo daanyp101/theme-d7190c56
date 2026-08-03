@@ -1,0 +1,38 @@
+{% comment %}
+  آراء العملاء: ثلاث بطاقات تقييم بخمس نجوم، لكل واحدة نص رأي واسم صاحبه.
+
+  المتغيرات المستخدمة:
+  | المتغير                         | الوصف                       |
+  |---------------------------------|-----------------------------|
+  | section.settings.heading        | عنوان القسم                |
+  | section.settings.text1..text3   | نص كل رأي                  |
+  | section.settings.name1..name3   | اسم صاحب كل رأي            |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<section class="section" style="background:#f8fafc;">
+  <div class="container">
+    <h2 class="section__title" style="text-align:center;">{{ section.settings.heading }}</h2>
+    <div class="grid grid--3">
+      <div class="card" style="padding:24px;"><p>⭐⭐⭐⭐⭐</p><p style="margin-top:10px;">"{{ section.settings.text1 }}"</p><p class="muted" style="margin-top:12px; font-weight:600;">— {{ section.settings.name1 }}</p></div>
+      <div class="card" style="padding:24px;"><p>⭐⭐⭐⭐⭐</p><p style="margin-top:10px;">"{{ section.settings.text2 }}"</p><p class="muted" style="margin-top:12px; font-weight:600;">— {{ section.settings.name2 }}</p></div>
+      <div class="card" style="padding:24px;"><p>⭐⭐⭐⭐⭐</p><p style="margin-top:10px;">"{{ section.settings.text3 }}"</p><p class="muted" style="margin-top:12px; font-weight:600;">— {{ section.settings.name3 }}</p></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "آراء العملاء",
+  "settings": [
+    { "id": "heading", "type": "text",     "label": "العنوان", "default": "ماذا يقول عملاؤنا" },
+    { "id": "text1",   "type": "textarea", "label": "الرأي 1", "default": "منتجات ممتازة وشحن أسرع من المتوقع" },
+    { "id": "name1",   "type": "text",     "label": "الاسم 1", "default": "أحمد محمد" },
+    { "id": "text2",   "type": "textarea", "label": "الرأي 2", "default": "خدمة عملاء محترمة جداً وتعامل راقي" },
+    { "id": "name2",   "type": "text",     "label": "الاسم 2", "default": "سارة علي" },
+    { "id": "text3",   "type": "textarea", "label": "الرأي 3", "default": "جودة عالية وأسعار منافسة، أنصح بالتجربة" },
+    { "id": "name3",   "type": "text",     "label": "الاسم 3", "default": "محمود حسن" }
+  ]
+}
+{% endschema %}

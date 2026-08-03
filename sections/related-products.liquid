@@ -1,0 +1,44 @@
+{% comment %}
+  يعرض هذا القسم شبكة من المنتجات المشابهة/المقترحة أسفل صفحة المنتج.
+
+  المتغيرات المستخدمة:
+  | المتغير                    | الوصف                                     |
+  |----------------------------|-------------------------------------------|
+  | section.settings.heading   | عنوان القسم                              |
+  | section.settings.count     | عدد المنتجات المعروضة (حد الحلقة)          |
+  | related_products           | قائمة المنتجات المشابهة (حلقة for)         |
+  | product.url                | رابط صفحة المنتج                          |
+  | product.color              | لون خلفية الصورة المصغّرة                  |
+  | product.emoji              | رمز/أيقونة المنتج                          |
+  | product.title              | اسم المنتج                               |
+  | product.price              | سعر المنتج                               |
+  | shop.currency              | عملة المتجر                              |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section" style="background:#f8fafc;">
+  <div class="container">
+    <h2 class="section__title">{{ section.settings.heading }}</h2>
+    <div class="grid grid--4">
+      {% for product in related_products limit: section.settings.count %}
+        <article class="card">
+          <a href="{{ product.url }}"><div class="thumb" style="background:{{ product.color | default: '#f1f5f9' }};">{{ product.emoji }}</div></a>
+          <div style="padding:14px;">
+            <h3 style="font-size:1rem;"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+            <p class="price" style="margin-top:6px;">{{ product.price }} {{ shop.currency }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "منتجات مشابهة",
+  "settings": [
+    { "id": "heading", "type": "text",   "label": "العنوان", "default": "قد يعجبك أيضاً" },
+    { "id": "count",   "type": "number", "label": "العدد",   "default": 4 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,70 @@
+{% comment %}
+  يعرض هذا القسم صفحة سلة التسوق (جدول المنتجات وملخص الطلب)، أو رسالة سلة فارغة.
+
+  المتغيرات المستخدمة:
+  | المتغير                        | الوصف                                  |
+  |--------------------------------|----------------------------------------|
+  | section.settings.heading       | عنوان الصفحة                          |
+  | cart.count                     | عدد العناصر في السلة                    |
+  | cart.items                     | قائمة عناصر السلة (حلقة for)            |
+  | item.emoji                     | رمز/أيقونة العنصر                       |
+  | item.title                     | اسم العنصر                            |
+  | item.price                     | سعر الوحدة                            |
+  | item.qty                       | الكمية                               |
+  | item.line_total                | إجمالي سعر السطر                       |
+  | cart.subtotal                  | المجموع الفرعي                        |
+  | cart.shipping                  | تكلفة الشحن                           |
+  | cart.total                     | الإجمالي النهائي                       |
+  | shop.currency                  | عملة المتجر                           |
+  | section.settings.checkout_label | نص زر إتمام الطلب                     |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">🛒 {{ section.settings.heading }}</h1>
+    {% if cart.count > 0 %}
+      <div style="display:grid; grid-template-columns:2fr 1fr; gap:32px; align-items:start;">
+        <div class="card">
+          <table>
+            <thead><tr><th>المنتج</th><th>السعر</th><th>الكمية</th><th>الإجمالي</th></tr></thead>
+            <tbody>
+              {% for item in cart.items %}
+                <tr>
+                  <td>{{ item.emoji }} {{ item.title }}</td>
+                  <td>{{ item.price }} {{ shop.currency }}</td>
+                  <td>{{ item.qty }}</td>
+                  <td class="price">{{ item.line_total }} {{ shop.currency }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="padding:24px;">
+          <h3>ملخص الطلب</h3>
+          <p style="display:flex; justify-content:space-between; margin-top:14px;"><span class="muted">المجموع الفرعي</span><span>{{ cart.subtotal }} {{ shop.currency }}</span></p>
+          <p style="display:flex; justify-content:space-between; margin-top:8px;"><span class="muted">الشحن</span><span>{{ cart.shipping }} {{ shop.currency }}</span></p>
+          <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;">
+          <p style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem;"><span>الإجمالي</span><span class="price">{{ cart.total }} {{ shop.currency }}</span></p>
+          <a class="btn" href="/checkout" style="width:100%; text-align:center; margin-top:18px; padding:14px;">{{ section.settings.checkout_label }}</a>
+        </div>
+      </div>
+    {% else %}
+      <div style="text-align:center; padding:48px 0;">
+        <p style="font-size:3rem;">🛒</p>
+        <p class="muted" style="margin-top:10px;">سلتك فارغة</p>
+        <a class="btn" href="/collections" style="margin-top:18px;">ابدأ التسوق</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "سلة التسوق",
+  "settings": [
+    { "id": "heading",        "type": "text", "label": "العنوان",        "default": "سلة التسوق" },
+    { "id": "checkout_label", "type": "text", "label": "نص زر الدفع",    "default": "إتمام الطلب" }
+  ]
+}
+{% endschema %}

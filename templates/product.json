@@ -1,0 +1,9 @@
+{
+  "sections": [
+    { "id": "announcement", "type": "announcement-bar" },
+    { "id": "header",       "type": "header" },
+    { "id": "details",      "type": "product-details" },
+    { "id": "related",      "type": "related-products" },
+    { "id": "footer",       "type": "footer" }
+  ]
+}

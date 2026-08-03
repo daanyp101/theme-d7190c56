@@ -1,0 +1,54 @@
+{% comment %}
+  يعرض هذا القسم شبكة منتجات التصنيف مع شريط الترتيب ورسالة عند عدم وجود منتجات.
+
+  المتغيرات المستخدمة:
+  | المتغير                     | الوصف                                    |
+  |-----------------------------|------------------------------------------|
+  | section.settings.sort_label | نص خيار الترتيب المعروض                   |
+  | collection.products         | قائمة منتجات التصنيف (حلقة for)           |
+  | product.url                 | رابط صفحة المنتج                         |
+  | product.color               | لون خلفية الصورة المصغّرة                 |
+  | product.emoji               | رمز/أيقونة المنتج                         |
+  | product.compare_price       | السعر قبل التخفيض (يظهر شارة "تخفيض")     |
+  | product.title               | اسم المنتج                              |
+  | product.price               | سعر المنتج الحالي                         |
+  | shop.currency               | عملة المتجر                             |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section" style="padding-top:16px;">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+      <p class="muted">ترتيب حسب:
+        <span style="border:1px solid var(--line); border-radius:var(--radius); padding:5px 14px; margin-inline-start:6px;">{{ section.settings.sort_label }}</span>
+      </p>
+    </div>
+    <div class="grid grid--4">
+      {% for product in collection.products %}
+        <article class="card">
+          <a href="{{ product.url }}"><div class="thumb" style="background:{{ product.color | default: '#f1f5f9' }};">{{ product.emoji }}</div></a>
+          <div style="padding:14px;">
+            {% if product.compare_price %}<span class="badge badge--sale">تخفيض</span>{% endif %}
+            <h3 style="font-size:1rem; margin-top:4px;"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+            <p style="margin-top:6px;">
+              <span class="price">{{ product.price }} {{ shop.currency }}</span>
+              {% if product.compare_price %}<span class="price--old" style="margin-inline-start:6px;">{{ product.compare_price }}</span>{% endif %}
+            </p>
+            <button class="btn" style="width:100%; margin-top:10px; font-size:.9rem;">أضف للسلة</button>
+          </div>
+        </article>
+      {% else %}
+        <p class="muted">لا توجد منتجات في هذا التصنيف.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "منتجات التصنيف",
+  "settings": [
+    { "id": "sort_label", "type": "text", "label": "نص الترتيب", "default": "الأحدث" }
+  ]
+}
+{% endschema %}

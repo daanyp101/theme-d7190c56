@@ -1,0 +1,95 @@
+{% comment %}
+  يعرض هذا القسم تفاصيل طلب واحد: حالته الزمنية، المنتجات، الإجماليات، عنوان التوصيل والدفع.
+
+  المتغيرات المستخدمة:
+  | المتغير                       | الوصف                                       |
+  |-------------------------------|---------------------------------------------|
+  | section.settings.heading      | عنوان الصفحة                                |
+  | order.number                  | رقم الطلب                                   |
+  | order.date                    | تاريخ الطلب                                 |
+  | order.timeline                | مراحل حالة الطلب (يُمرّ عليها بحلقة)         |
+  | step.done                     | هل اكتملت المرحلة (داخل الحلقة)             |
+  | step.label                    | اسم المرحلة (داخل الحلقة)                   |
+  | order.items                   | منتجات الطلب (يُمرّ عليها بحلقة)            |
+  | item.emoji                    | رمز/إيموجي المنتج (داخل الحلقة)             |
+  | item.title                    | اسم المنتج (داخل الحلقة)                    |
+  | item.qty                      | الكمية (داخل الحلقة)                        |
+  | item.line_total               | إجمالي سطر المنتج (داخل الحلقة)             |
+  | order.subtotal                | المجموع الفرعي                              |
+  | order.shipping                | تكلفة الشحن                                 |
+  | order.total                   | الإجمالي النهائي                            |
+  | order.address.name            | اسم مستلم الشحنة                            |
+  | order.address.line            | تفاصيل عنوان التوصيل                        |
+  | order.address.city            | مدينة التوصيل                               |
+  | order.address.phone           | هاتف المستلم                               |
+  | order.payment_method          | طريقة الدفع                                 |
+  | order.tracking_url            | رابط تتبّع الشحنة (إن وُجد)                 |
+  | shop.currency                 | رمز عملة المتجر                            |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section">
+  <div class="container" style="max-width:820px;">
+    <div style="text-align:center; margin-bottom:28px;">
+      <p style="font-size:3rem;">✅</p>
+      <h1>{{ section.settings.heading }}</h1>
+      <p class="muted" style="margin-top:6px;">رقم الطلب: <strong>{{ order.number }}</strong> — {{ order.date }}</p>
+    </div>
+
+    <div class="card" style="padding:24px; margin-bottom:20px;">
+      <h3>📍 حالة الطلب</h3>
+      <div style="display:flex; justify-content:space-between; margin-top:18px; text-align:center;">
+        {% for step in order.timeline %}
+          <div style="flex:1;">
+            <p style="font-size:1.4rem;">{% if step.done %}🟢{% else %}⚪{% endif %}</p>
+            <p style="font-size:.85rem; {% if step.done %}font-weight:700;{% else %}color:var(--muted);{% endif %}">{{ step.label }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card" style="padding:24px; margin-bottom:20px;">
+      <h3>🛍️ المنتجات</h3>
+      <table style="margin-top:10px;">
+        <tbody>
+          {% for item in order.items %}
+            <tr>
+              <td>{{ item.emoji }} {{ item.title }}</td>
+              <td class="muted">× {{ item.qty }}</td>
+              <td class="price" style="text-align:left;">{{ item.line_total }} {{ shop.currency }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;">
+      <p style="display:flex; justify-content:space-between;"><span class="muted">المجموع الفرعي</span><span>{{ order.subtotal }} {{ shop.currency }}</span></p>
+      <p style="display:flex; justify-content:space-between; margin-top:6px;"><span class="muted">الشحن</span><span>{{ order.shipping }} {{ shop.currency }}</span></p>
+      <p style="display:flex; justify-content:space-between; font-weight:800; margin-top:10px;"><span>الإجمالي</span><span class="price">{{ order.total }} {{ shop.currency }}</span></p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div class="card" style="padding:24px;">
+        <h3>🚚 التوصيل إلى</h3>
+        <p style="margin-top:10px; font-weight:600;">{{ order.address.name }}</p>
+        <p class="muted">{{ order.address.line }}، {{ order.address.city }}</p>
+        <p class="muted">📞 {{ order.address.phone }}</p>
+      </div>
+      <div class="card" style="padding:24px;">
+        <h3>💰 الدفع</h3>
+        <p style="margin-top:10px;">{{ order.payment_method }}</p>
+        {% if order.tracking_url %}
+          <a class="btn" href="{{ order.tracking_url }}" style="margin-top:14px;">تتبع الشحنة</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "تفاصيل الطلب",
+  "settings": [
+    { "id": "heading", "type": "text", "label": "العنوان", "default": "شكراً لطلبك!" }
+  ]
+}
+{% endschema %}

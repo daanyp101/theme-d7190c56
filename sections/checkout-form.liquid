@@ -1,0 +1,93 @@
+{% comment %}
+  يعرض هذا القسم نموذج إتمام الطلب (بيانات التوصيل، شركة الشحن، طريقة الدفع، وملخص الطلب).
+
+  المتغيرات المستخدمة:
+  | المتغير                      | الوصف                                   |
+  |------------------------------|-----------------------------------------|
+  | section.settings.heading     | عنوان الصفحة                          |
+  | customer.name                | اسم العميل (قيمة مبدئية للحقل)          |
+  | customer.phone               | هاتف العميل (قيمة مبدئية للحقل)         |
+  | shipping_methods             | قائمة شركات الشحن (حلقة for)            |
+  | method.code                  | رمز الطريقة (شحن/دفع)                   |
+  | method.name                  | اسم الطريقة (شحن/دفع)                   |
+  | method.eta                   | مدة التوصيل المتوقعة لطريقة الشحن       |
+  | method.price                 | سعر طريقة الشحن                        |
+  | method.icon                  | أيقونة طريقة الدفع                      |
+  | payment_methods              | قائمة طرق الدفع (حلقة for)              |
+  | forloop.first                | لتحديد الخيار الأول افتراضياً            |
+  | cart.items                   | قائمة عناصر السلة في الملخص (حلقة for)  |
+  | item.emoji                   | رمز/أيقونة العنصر                       |
+  | item.title                   | اسم العنصر                            |
+  | item.qty                     | الكمية                               |
+  | item.line_total              | إجمالي سعر السطر                       |
+  | cart.subtotal                | المجموع الفرعي                        |
+  | cart.shipping                | تكلفة الشحن                           |
+  | cart.total                   | الإجمالي النهائي                       |
+  | shop.currency                | عملة المتجر                           |
+  | section.settings.button_label | نص زر تأكيد الطلب                     |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">💳 {{ section.settings.heading }}</h1>
+    <form method="post" action="/checkout" style="display:grid; grid-template-columns:2fr 1fr; gap:32px; align-items:start;">
+      <div style="display:grid; gap:24px;">
+        <div class="card" style="padding:24px;">
+          <h3>بيانات التوصيل</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
+            <input type="text" name="name" placeholder="الاسم الكامل" value="{{ customer.name }}" required>
+            <input type="tel" name="phone" placeholder="رقم الهاتف" value="{{ customer.phone }}" required>
+            <input type="text" name="city" placeholder="المحافظة / المدينة" required>
+            <input type="text" name="district" placeholder="المنطقة / الحي" required>
+            <input type="text" name="address" placeholder="العنوان بالتفصيل" style="grid-column:1/-1;" required>
+            <textarea name="notes" rows="2" placeholder="ملاحظات للتوصيل (اختياري)" style="grid-column:1/-1;"></textarea>
+          </div>
+        </div>
+        <div class="card" style="padding:24px;">
+          <h3>🚚 شركة الشحن</h3>
+          {% for method in shipping_methods %}
+            <label style="display:flex; justify-content:space-between; align-items:center; border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-top:12px; cursor:pointer;">
+              <span><input type="radio" name="shipping" value="{{ method.code }}" {% if forloop.first %}checked{% endif %}> {{ method.name }} <span class="muted" style="font-size:.85rem;">({{ method.eta }})</span></span>
+              <span class="price">{{ method.price }} {{ shop.currency }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        <div class="card" style="padding:24px;">
+          <h3>💰 طريقة الدفع</h3>
+          {% for method in payment_methods %}
+            <label style="display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-top:12px; cursor:pointer;">
+              <input type="radio" name="payment" value="{{ method.code }}" {% if forloop.first %}checked{% endif %}>
+              <span>{{ method.icon }} {{ method.name }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="card" style="padding:24px; position:sticky; top:80px;">
+        <h3>ملخص الطلب</h3>
+        {% for item in cart.items %}
+          <p style="display:flex; justify-content:space-between; margin-top:10px; font-size:.92rem;">
+            <span>{{ item.emoji }} {{ item.title }} × {{ item.qty }}</span>
+            <span>{{ item.line_total }}</span>
+          </p>
+        {% endfor %}
+        <hr style="border:0; border-top:1px solid var(--line); margin:14px 0;">
+        <p style="display:flex; justify-content:space-between;"><span class="muted">المجموع الفرعي</span><span>{{ cart.subtotal }} {{ shop.currency }}</span></p>
+        <p style="display:flex; justify-content:space-between; margin-top:6px;"><span class="muted">الشحن</span><span>{{ cart.shipping }} {{ shop.currency }}</span></p>
+        <p style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; margin-top:12px;"><span>الإجمالي</span><span class="price">{{ cart.total }} {{ shop.currency }}</span></p>
+        <button class="btn btn--accent" type="submit" style="width:100%; margin-top:18px; padding:14px;">{{ section.settings.button_label }}</button>
+        <p class="muted" style="font-size:.8rem; text-align:center; margin-top:10px;">🔒 الدفع يتم بشكل آمن عبر المنصة</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "إتمام الطلب",
+  "settings": [
+    { "id": "heading",      "type": "text", "label": "العنوان", "default": "إتمام الطلب" },
+    { "id": "button_label", "type": "text", "label": "نص زر التأكيد", "default": "تأكيد الطلب" }
+  ]
+}
+{% endschema %}

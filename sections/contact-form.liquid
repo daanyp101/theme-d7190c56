@@ -1,0 +1,38 @@
+{% comment %}
+  يعرض هذا القسم نموذج التواصل: عنوان ونص وحقول (الاسم، البريد، الهاتف، الرسالة) تُرسل إلى /contact.
+
+  المتغيرات المستخدمة:
+  | المتغير                       | الوصف                          |
+  |-------------------------------|--------------------------------|
+  | section.settings.heading      | عنوان النموذج                  |
+  | section.settings.text         | النص التوضيحي أسفل العنوان      |
+  | section.settings.button_label | نص زر الإرسال                  |
+
+  ملاحظة: النموذج يُرسل (POST) الحقول name وemail وphone وmessage إلى /contact.
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section">
+  <div class="container" style="max-width:640px;">
+    <h1 class="section__title" style="text-align:center;">{{ section.settings.heading }}</h1>
+    <p class="muted" style="text-align:center;">{{ section.settings.text }}</p>
+    <form method="post" action="/contact" class="card" style="padding:28px; margin-top:24px; display:grid; gap:14px;">
+      <input type="text" name="name" placeholder="الاسم" required>
+      <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+      <input type="tel" name="phone" placeholder="رقم الهاتف">
+      <textarea name="message" rows="5" placeholder="رسالتك" required></textarea>
+      <button class="btn" type="submit">{{ section.settings.button_label }}</button>
+    </form>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "نموذج التواصل",
+  "settings": [
+    { "id": "heading",      "type": "text", "label": "العنوان", "default": "تواصل معنا" },
+    { "id": "text",         "type": "text", "label": "النص",    "default": "عندك سؤال؟ فريقنا جاهز لمساعدتك" },
+    { "id": "button_label", "type": "text", "label": "نص الزر", "default": "إرسال" }
+  ]
+}
+{% endschema %}

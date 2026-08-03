@@ -1,0 +1,28 @@
+{% comment %}
+  نص حر: عنوان وفقرة نصية متمركزة (لعرض قصة المتجر أو أي محتوى).
+
+  المتغيرات المستخدمة:
+  | المتغير                    | الوصف         |
+  |----------------------------|---------------|
+  | section.settings.heading   | العنوان      |
+  | section.settings.text      | نص الفقرة    |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<section class="section">
+  <div class="container" style="max-width:760px; text-align:center;">
+    <h2 class="section__title">{{ section.settings.heading }}</h2>
+    <p class="muted" style="font-size:1.05rem;">{{ section.settings.text }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "نص حر",
+  "settings": [
+    { "id": "heading", "type": "text",     "label": "العنوان", "default": "قصتنا" },
+    { "id": "text",    "type": "textarea", "label": "النص",    "default": "بدأنا رحلتنا بهدف واحد: توفير أفضل المنتجات بأسعار عادلة لكل بيت." }
+  ]
+}
+{% endschema %}

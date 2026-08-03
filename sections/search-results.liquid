@@ -1,0 +1,51 @@
+{% comment %}
+  يعرض هذا القسم صفحة نتائج البحث: حقل بحث + شبكة المنتجات المطابقة.
+
+  المتغيرات المستخدمة:
+  | المتغير                     | الوصف                                      |
+  |-----------------------------|--------------------------------------------|
+  | search.query                | نص البحث الذي أدخله الزائر                  |
+  | search.results              | قائمة المنتجات المطابقة (يُمرّ عليها بحلقة) |
+  | search.results | size       | عدد النتائج المطابقة                        |
+  | product.url                 | رابط صفحة المنتج (داخل الحلقة)              |
+  | product.color               | لون خلفية الصورة المصغّرة (داخل الحلقة)     |
+  | product.emoji               | رمز/إيموجي المنتج (داخل الحلقة)             |
+  | product.title               | اسم المنتج (داخل الحلقة)                    |
+  | product.price               | سعر المنتج (داخل الحلقة)                    |
+  | shop.currency               | رمز عملة المتجر                             |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section">
+  <div class="container">
+    <form action="/search" method="get" style="max-width:560px; margin:0 auto 32px; display:flex; gap:10px;">
+      <input type="search" name="q" placeholder="{{ section.settings.placeholder }}" value="{{ search.query }}">
+      <button class="btn" type="submit">بحث</button>
+    </form>
+    {% if search.query != "" %}
+      <h2 class="section__title">نتائج البحث عن "{{ search.query }}" ({{ search.results | size }})</h2>
+    {% endif %}
+    <div class="grid grid--4">
+      {% for product in search.results %}
+        <article class="card">
+          <a href="{{ product.url }}"><div class="thumb" style="background:{{ product.color | default: '#f1f5f9' }};">{{ product.emoji }}</div></a>
+          <div style="padding:14px;">
+            <h3 style="font-size:1rem;"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+            <p class="price" style="margin-top:6px;">{{ product.price }} {{ shop.currency }}</p>
+          </div>
+        </article>
+      {% else %}
+        {% if search.query != "" %}<p class="muted">لا توجد نتائج مطابقة.</p>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "نتائج البحث",
+  "settings": [
+    { "id": "placeholder", "type": "text", "label": "نص حقل البحث", "default": "ابحث عن منتج..." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+{% comment %}
+  يعرض هذا القسم الملف الشخصي للعميل: بياناته والعناوين المحفوظة.
+
+  المتغيرات المستخدمة:
+  | المتغير                       | الوصف                                    |
+  |-------------------------------|------------------------------------------|
+  | section.settings.heading      | عنوان الصفحة                             |
+  | customer.name                 | اسم العميل                               |
+  | customer.email                | بريد العميل الإلكتروني                   |
+  | customer.phone                | رقم هاتف العميل                          |
+  | customer.since                | تاريخ بدء العميل معنا                    |
+  | customer.addresses            | قائمة العناوين المحفوظة (يُمرّ عليها بحلقة)|
+  | address.label                 | اسم/وصف العنوان (داخل الحلقة)            |
+  | address.default               | هل هو العنوان الافتراضي (داخل الحلقة)    |
+  | address.line                  | تفاصيل العنوان (داخل الحلقة)             |
+  | address.city                  | المدينة (داخل الحلقة)                    |
+  | address.id                    | معرّف العنوان للتعديل (داخل الحلقة)      |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section">
+  <div class="container">
+    <h1 class="section__title">👤 {{ section.settings.heading }}</h1>
+    <div style="display:grid; grid-template-columns:1fr 2fr; gap:24px; align-items:start;">
+      <div class="card" style="padding:24px;">
+        <h3>{{ customer.name }}</h3>
+        <p class="muted" style="margin-top:6px;">✉️ {{ customer.email }}</p>
+        <p class="muted">📞 {{ customer.phone }}</p>
+        <p class="muted" style="margin-top:8px;">عميل منذ {{ customer.since }}</p>
+        <a class="btn btn--ghost" href="/account/edit" style="margin-top:16px; width:100%; text-align:center;">تعديل البيانات</a>
+        <a class="muted" href="/account/logout" style="display:block; text-align:center; margin-top:12px; font-size:.9rem;">تسجيل الخروج</a>
+      </div>
+      <div>
+        <div class="card" style="padding:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>📍 العناوين المحفوظة</h3>
+            <a class="btn" href="/account/addresses/new" style="font-size:.85rem; padding:8px 16px;">إضافة عنوان</a>
+          </div>
+          {% for address in customer.addresses %}
+            <div style="border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <p style="font-weight:600;">{{ address.label }} {% if address.default %}<span class="badge" style="background:#dcfce7; color:#166534;">افتراضي</span>{% endif %}</p>
+                <p class="muted" style="font-size:.9rem;">{{ address.line }}، {{ address.city }}</p>
+              </div>
+              <a href="/account/addresses/{{ address.id }}" class="muted">تعديل</a>
+            </div>
+          {% else %}
+            <p class="muted" style="margin-top:12px;">لا توجد عناوين محفوظة.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "الملف الشخصي",
+  "settings": [
+    { "id": "heading", "type": "text", "label": "العنوان", "default": "حسابي" }
+  ]
+}
+{% endschema %}

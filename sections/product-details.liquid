@@ -1,0 +1,67 @@
+{% comment %}
+  يعرض هذا القسم صفحة تفاصيل منتج واحد (الصورة، الاسم، السعر، الوصف، الخيارات، حالة المخزون، وأزرار الشراء).
+
+  المتغيرات المستخدمة:
+  | المتغير                 | الوصف                                   |
+  |-------------------------|-----------------------------------------|
+  | product.color           | لون خلفية الصورة المصغّرة                |
+  | product.emoji           | رمز/أيقونة المنتج                        |
+  | product.compare_price   | السعر قبل التخفيض (يظهر شارة "تخفيض")    |
+  | product.title           | اسم المنتج                              |
+  | product.price           | سعر المنتج الحالي                        |
+  | product.description     | وصف المنتج                              |
+  | product.options         | قائمة الخيارات المتاحة (حلقة for)        |
+  | option                  | خيار واحد داخل حلقة product.options      |
+  | product.in_stock        | هل المنتج متوفر في المخزون               |
+  | shop.currency           | عملة المتجر                             |
+  | section.settings.add_label | نص زر الإضافة للسلة                   |
+  | section.settings.buy_label | نص زر الشراء الآن                     |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section">
+  <div class="container" style="display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;">
+    <div class="card thumb" style="background:{{ product.color | default: '#f1f5f9' }}; font-size:5rem; min-height:380px;">{{ product.emoji }}</div>
+    <div>
+      {% if product.compare_price %}<span class="badge badge--sale">تخفيض</span>{% endif %}
+      <h1 style="font-size:1.8rem; margin-top:6px;">{{ product.title }}</h1>
+      <p style="margin-top:12px; font-size:1.5rem;">
+        <span class="price">{{ product.price }} {{ shop.currency }}</span>
+        {% if product.compare_price %}<span class="price--old" style="margin-inline-start:8px;">{{ product.compare_price }}</span>{% endif %}
+      </p>
+      <p class="muted" style="margin-top:16px;">{{ product.description }}</p>
+
+      {% if product.options %}
+        <div style="margin-top:20px;">
+          <p style="font-weight:600; margin-bottom:8px;">الخيارات المتاحة:</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            {% for option in product.options %}
+              <span style="border:1px solid var(--line); border-radius:var(--radius); padding:6px 16px;">{{ option }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div style="display:flex; gap:12px; margin-top:24px;">
+        <button class="btn" style="flex:1; padding:14px;">{{ section.settings.add_label }}</button>
+        <button class="btn btn--accent" style="flex:1; padding:14px;">{{ section.settings.buy_label }}</button>
+      </div>
+
+      {% if product.in_stock %}
+        <p style="color:#16a34a; margin-top:14px;">✔ متوفر في المخزون</p>
+      {% else %}
+        <p style="color:#b91c1c; margin-top:14px;">✖ غير متوفر حالياً</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "تفاصيل المنتج",
+  "settings": [
+    { "id": "add_label", "type": "text", "label": "نص زر الإضافة", "default": "أضف للسلة" },
+    { "id": "buy_label", "type": "text", "label": "نص زر الشراء",  "default": "اشتري الآن" }
+  ]
+}
+{% endschema %}

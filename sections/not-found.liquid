@@ -1,0 +1,31 @@
+{% comment %}
+  يعرض هذا القسم صفحة الخطأ 404 (صفحة غير موجودة) مع زر العودة للرئيسية.
+
+  المتغيرات المستخدمة:
+  | المتغير                       | الوصف            |
+  |-------------------------------|------------------|
+  | section.settings.heading      | العنوان          |
+  | section.settings.text         | النص التوضيحي     |
+  | section.settings.button_label | نص زر العودة     |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section" style="text-align:center; padding:96px 0;">
+  <div class="container">
+    <p style="font-size:5rem; font-weight:800; color:var(--brand);">404</p>
+    <h1 style="margin-top:8px;">{{ section.settings.heading }}</h1>
+    <p class="muted" style="margin-top:8px;">{{ section.settings.text }}</p>
+    <a class="btn" href="/" style="margin-top:24px;">{{ section.settings.button_label }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "صفحة غير موجودة",
+  "settings": [
+    { "id": "heading",      "type": "text", "label": "العنوان", "default": "الصفحة غير موجودة" },
+    { "id": "text",         "type": "text", "label": "النص",    "default": "يبدو أن الصفحة التي تبحث عنها انتقلت أو لم تعد موجودة" },
+    { "id": "button_label", "type": "text", "label": "نص الزر", "default": "العودة للرئيسية" }
+  ]
+}
+{% endschema %}

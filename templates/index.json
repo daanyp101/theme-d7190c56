@@ -1,0 +1,18 @@
+{
+  "sections": [
+    { "id": "announcement", "type": "announcement-bar" },
+    { "id": "header",       "type": "header" },
+    { "id": "hero",         "type": "hero" },
+    { "id": "features",     "type": "features-bar" },
+    { "id": "categories",   "type": "categories-grid" },
+    { "id": "products",     "type": "product-grid" },
+    { "id": "promo",        "type": "image-banner" },
+    { "id": "featured",     "type": "featured-product" },
+    { "id": "testimonials", "type": "testimonials" },
+    { "id": "brands",       "type": "brands" },
+    { "id": "story",        "type": "rich-text" },
+    { "id": "faq",          "type": "faq" },
+    { "id": "newsletter",   "type": "newsletter" },
+    { "id": "footer",       "type": "footer" }
+  ]
+}

@@ -1,0 +1,47 @@
+{% comment %}
+  منتج مميز: يعرض أول منتج من القائمة (products) بصورة كبيرة وتفاصيله وزر شراء.
+
+  المتغيرات المستخدمة:
+  | المتغير                        | الوصف                                     |
+  |--------------------------------|-------------------------------------------|
+  | products                       | قائمة المنتجات (يُؤخذ منها أول منتج)      |
+  | product.color                  | لون خلفية الصورة المصغّرة (افتراضي فاتح)  |
+  | product.emoji                  | أيقونة المنتج                             |
+  | product.title                  | اسم المنتج                                |
+  | product.description            | وصف المنتج                                |
+  | product.price                  | سعر المنتج                                |
+  | product.url                    | رابط صفحة المنتج                          |
+  | shop.currency                  | عملة المتجر                               |
+  | section.settings.label         | نص الشارة                                 |
+  | section.settings.button_label  | نص زر الشراء                             |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+{% assign product = products | first %}
+{% if product %}
+<section class="section">
+  <div class="container">
+    <div class="card" style="display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:center;">
+      <div class="thumb" style="background:{{ product.color | default: '#f1f5f9' }}; font-size:4rem; min-height:320px;">{{ product.emoji }}</div>
+      <div style="padding:32px;">
+        <p style="color:var(--accent); font-weight:700;">{{ section.settings.label }}</p>
+        <h2 style="font-size:1.8rem; margin-top:6px;">{{ product.title }}</h2>
+        <p class="muted" style="margin-top:10px;">{{ product.description }}</p>
+        <p style="margin-top:14px; font-size:1.3rem;"><span class="price">{{ product.price }} {{ shop.currency }}</span></p>
+        <a class="btn btn--accent" href="{{ product.url }}" style="margin-top:18px;">{{ section.settings.button_label }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "منتج مميز",
+  "settings": [
+    { "id": "label",        "type": "text", "label": "الشارة",   "default": "الأكثر مبيعاً 🔥" },
+    { "id": "button_label", "type": "text", "label": "نص الزر",  "default": "اشتري الآن" }
+  ]
+}
+{% endschema %}

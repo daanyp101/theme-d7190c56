@@ -1,0 +1,26 @@
+{% comment %}
+  شريط الماركات: يعرض أسماء العلامات التجارية المفصولة بفواصل في صف واحد.
+
+  المتغيرات المستخدمة:
+  | المتغير                    | الوصف                                  |
+  |----------------------------|----------------------------------------|
+  | section.settings.brands    | أسماء الماركات مفصولة بفواصل           |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<section style="padding:28px 0; border-block:1px solid var(--line);">
+  <div class="container" style="display:flex; justify-content:center; gap:40px; flex-wrap:wrap; color:var(--muted); font-weight:700; font-size:1.1rem;">
+    {% assign items = section.settings.brands | split: "," %}
+    {% for brand in items %}<span>{{ brand }}</span>{% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "الماركات",
+  "settings": [
+    { "id": "brands", "type": "textarea", "label": "الماركات (مفصولة بفواصل)", "default": "سامسونج,أبل,شاومي,هواوي,أنكر" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+{% comment %}
+  الأسئلة الشائعة: عنوان وأربعة عناصر قابلة للطي، كل عنصر سؤال وإجابته.
+
+  المتغيرات المستخدمة:
+  | المتغير                     | الوصف           |
+  |-----------------------------|-----------------|
+  | section.settings.heading    | عنوان القسم    |
+  | section.settings.q1..q4     | نص كل سؤال     |
+  | section.settings.a1..a4     | نص كل إجابة    |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <h2 class="section__title">{{ section.settings.heading }}</h2>
+    <details><summary>{{ section.settings.q1 }}</summary><p class="muted" style="margin-top:8px;">{{ section.settings.a1 }}</p></details>
+    <details><summary>{{ section.settings.q2 }}</summary><p class="muted" style="margin-top:8px;">{{ section.settings.a2 }}</p></details>
+    <details><summary>{{ section.settings.q3 }}</summary><p class="muted" style="margin-top:8px;">{{ section.settings.a3 }}</p></details>
+    <details><summary>{{ section.settings.q4 }}</summary><p class="muted" style="margin-top:8px;">{{ section.settings.a4 }}</p></details>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "الأسئلة الشائعة",
+  "settings": [
+    { "id": "heading", "type": "text", "label": "العنوان", "default": "الأسئلة الشائعة" },
+    { "id": "q1", "type": "text",     "label": "سؤال 1", "default": "كم تستغرق مدة الشحن؟" },
+    { "id": "a1", "type": "textarea", "label": "إجابة 1", "default": "من 2 إلى 5 أيام عمل حسب المحافظة." },
+    { "id": "q2", "type": "text",     "label": "سؤال 2", "default": "هل يمكنني الدفع عند الاستلام؟" },
+    { "id": "a2", "type": "textarea", "label": "إجابة 2", "default": "نعم، الدفع عند الاستلام متاح في جميع المحافظات." },
+    { "id": "q3", "type": "text",     "label": "سؤال 3", "default": "ما هي سياسة الاسترجاع؟" },
+    { "id": "a3", "type": "textarea", "label": "إجابة 3", "default": "يمكنك الاسترجاع خلال 14 يوم من الاستلام." },
+    { "id": "q4", "type": "text",     "label": "سؤال 4", "default": "هل المنتجات أصلية؟" },
+    { "id": "a4", "type": "textarea", "label": "إجابة 4", "default": "جميع منتجاتنا أصلية 100% وبضمان." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,52 @@
+{% comment %}
+  يعرض هذا القسم جدول طلبات العميل السابقة.
+
+  المتغيرات المستخدمة:
+  | المتغير                       | الوصف                                     |
+  |-------------------------------|-------------------------------------------|
+  | section.settings.heading      | عنوان القسم                              |
+  | customer.orders               | قائمة طلبات العميل (يُمرّ عليها بحلقة)     |
+  | order.number                  | رقم الطلب (داخل الحلقة)                   |
+  | order.date                    | تاريخ الطلب (داخل الحلقة)                 |
+  | order.status_bg               | لون خلفية شارة الحالة (داخل الحلقة)       |
+  | order.status_fg               | لون نص شارة الحالة (داخل الحلقة)          |
+  | order.status_label            | نص حالة الطلب (داخل الحلقة)               |
+  | order.total                   | إجمالي الطلب (داخل الحلقة)                |
+  | shop.currency                 | رمز عملة المتجر                          |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="card" style="padding:24px;">
+      <h3>📦 {{ section.settings.heading }}</h3>
+      {% if customer.orders and customer.orders != empty %}
+        <table style="margin-top:12px;">
+          <thead><tr><th>رقم الطلب</th><th>التاريخ</th><th>الحالة</th><th>الإجمالي</th><th></th></tr></thead>
+          <tbody>
+            {% for order in customer.orders %}
+              <tr>
+                <td style="font-weight:600;">{{ order.number }}</td>
+                <td class="muted">{{ order.date }}</td>
+                <td><span class="badge" style="background:{{ order.status_bg | default: '#e0f2fe' }}; color:{{ order.status_fg | default: '#075985' }};">{{ order.status_label }}</span></td>
+                <td class="price">{{ order.total }} {{ shop.currency }}</td>
+                <td><a href="/account/orders/{{ order.number }}" style="color:var(--brand);">التفاصيل</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="muted" style="margin-top:12px;">لا توجد طلبات بعد — <a href="/collections" style="color:var(--brand);">ابدأ التسوق</a></p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "طلباتي",
+  "settings": [
+    { "id": "heading", "type": "text", "label": "العنوان", "default": "طلباتي" }
+  ]
+}
+{% endschema %}

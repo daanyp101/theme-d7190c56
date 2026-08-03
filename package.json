@@ -1,0 +1,17 @@
+{
+  "name": "theme-d7190c56",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Matajer storefront theme.",
+  "scripts": {
+    "dev": "matajer theme dev",
+    "push": "matajer theme push",
+    "login": "matajer login"
+  },
+  "devDependencies": {
+    "@matajer/cli": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

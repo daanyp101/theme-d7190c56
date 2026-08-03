@@ -1,0 +1,64 @@
+{% comment %}
+  تذييل المتجر: نبذة عن المتجر، روابط مهمة، بيانات التواصل والسوشيال ميديا، وحقوق النشر.
+
+  المتغيرات المستخدمة:
+  | المتغير                     | الوصف                                       |
+  |-----------------------------|---------------------------------------------|
+  | shop.name                   | اسم المتجر (عنوان العمود الأول)             |
+  | section.settings.about      | نبذة قصيرة عن المتجر                        |
+  | section.settings.links      | روابط بصيغة اسم|رابط مفصولة بفواصل          |
+  | section.settings.phone      | رقم الهاتف                                  |
+  | section.settings.email      | البريد الإلكتروني                          |
+  | section.settings.facebook   | رابط صفحة فيسبوك (يظهر إن لم يكن فارغاً)    |
+  | section.settings.instagram  | رابط انستجرام (يظهر إن لم يكن فارغاً)      |
+  | section.settings.whatsapp   | رابط واتساب (يظهر إن لم يكن فارغاً)        |
+  | section.settings.copyright  | نص حقوق النشر                              |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<footer style="background:#0f172a; color:#cbd5e1; margin-top:48px;">
+  <div class="container" style="padding:48px 16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px;">
+    <div>
+      <h3 style="color:#fff; margin-bottom:12px;">{{ shop.name }}</h3>
+      <p style="font-size:.92rem;">{{ section.settings.about }}</p>
+    </div>
+    <div>
+      <h4 style="color:#fff; margin-bottom:12px;">روابط مهمة</h4>
+      {% assign items = section.settings.links | split: "," %}
+      {% for item in items %}
+        {% assign parts = item | split: "|" %}
+        <p><a href="{{ parts | last }}" style="color:#cbd5e1;">{{ parts | first }}</a></p>
+      {% endfor %}
+    </div>
+    <div>
+      <h4 style="color:#fff; margin-bottom:12px;">تواصل معنا</h4>
+      <p style="font-size:.92rem;">📞 {{ section.settings.phone }}</p>
+      <p style="font-size:.92rem;">✉️ {{ section.settings.email }}</p>
+      <p style="margin-top:10px; font-size:1.2rem;">
+        {% if section.settings.facebook != "" %}<a href="{{ section.settings.facebook }}">📘</a>{% endif %}
+        {% if section.settings.instagram != "" %}<a href="{{ section.settings.instagram }}" style="margin-inline-start:10px;">📷</a>{% endif %}
+        {% if section.settings.whatsapp != "" %}<a href="{{ section.settings.whatsapp }}" style="margin-inline-start:10px;">💬</a>{% endif %}
+      </p>
+    </div>
+  </div>
+  <div style="border-top:1px solid #1e293b; text-align:center; padding:16px; font-size:.85rem;">
+    {{ section.settings.copyright }} — مدعوم من <span style="color:var(--accent);">Logistics OS</span>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "التذييل",
+  "settings": [
+    { "id": "about",     "type": "textarea", "label": "نبذة عن المتجر", "default": "متجرك الموثوق لكل ما تحتاجه بأفضل الأسعار وأسرع شحن." },
+    { "id": "links",     "type": "textarea", "label": "الروابط (اسم|رابط مفصولة بفواصل)", "default": "سياسة الاسترجاع|/pages/returns,الشحن والتوصيل|/pages/shipping,الأسئلة الشائعة|/pages/faq,الشروط والأحكام|/pages/terms" },
+    { "id": "phone",     "type": "text", "label": "رقم الهاتف",  "default": "+20 100 000 0000" },
+    { "id": "email",     "type": "text", "label": "البريد",      "default": "support@store.com" },
+    { "id": "facebook",  "type": "url",  "label": "فيسبوك",      "default": "#" },
+    { "id": "instagram", "type": "url",  "label": "انستجرام",    "default": "#" },
+    { "id": "whatsapp",  "type": "url",  "label": "واتساب",      "default": "#" },
+    { "id": "copyright", "type": "text", "label": "حقوق النشر",  "default": "© 2026 جميع الحقوق محفوظة" }
+  ]
+}
+{% endschema %}

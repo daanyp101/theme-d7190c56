@@ -1,0 +1,40 @@
+{% comment %}
+  يعرض هذا القسم نموذج إنشاء حساب جديد: حقول (الاسم، البريد، الهاتف، كلمة المرور) تُرسل إلى /account/register.
+
+  المتغيرات المستخدمة:
+  | المتغير                       | الوصف              |
+  |-------------------------------|--------------------|
+  | section.settings.heading      | عنوان النموذج      |
+  | section.settings.button_label | نص زر إنشاء الحساب |
+
+  ملاحظة: النموذج يُرسل (POST) الحقول name وemail وphone وpassword إلى /account/register.
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section">
+  <div class="container" style="max-width:440px;">
+    <div class="card" style="padding:32px;">
+      <h1 class="section__title" style="text-align:center;">{{ section.settings.heading }}</h1>
+      <form method="post" action="/account/register" style="display:grid; gap:14px;">
+        <input type="text" name="name" placeholder="الاسم الكامل" required>
+        <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+        <input type="tel" name="phone" placeholder="رقم الهاتف" required>
+        <input type="password" name="password" placeholder="كلمة المرور" required>
+        <button class="btn" type="submit" style="padding:13px;">{{ section.settings.button_label }}</button>
+      </form>
+      <p class="muted" style="text-align:center; margin-top:18px; font-size:.92rem;">
+        لديك حساب بالفعل؟ <a href="/account/login" style="color:var(--brand); font-weight:600;">سجّل دخولك</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "إنشاء حساب",
+  "settings": [
+    { "id": "heading",      "type": "text", "label": "العنوان", "default": "إنشاء حساب جديد" },
+    { "id": "button_label", "type": "text", "label": "نص الزر", "default": "إنشاء الحساب" }
+  ]
+}
+{% endschema %}

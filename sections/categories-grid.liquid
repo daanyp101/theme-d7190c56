@@ -1,0 +1,43 @@
+{% comment %}
+  شبكة التصنيفات: تعرض التصنيفات (collections) كبطاقات بأيقونة واسم وعدد المنتجات.
+
+  المتغيرات المستخدمة:
+  | المتغير                    | الوصف                                       |
+  |----------------------------|---------------------------------------------|
+  | section.settings.heading   | عنوان القسم                                 |
+  | section.settings.count     | أقصى عدد تصنيفات معروضة (limit)             |
+  | collections                | قائمة التصنيفات المتكرَّر عليها             |
+  | collection.url             | رابط صفحة التصنيف                           |
+  | collection.emoji           | أيقونة التصنيف                              |
+  | collection.title           | اسم التصنيف                                 |
+  | collection.count           | عدد المنتجات داخل التصنيف                    |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">{{ section.settings.heading }}</h2>
+    <div class="grid grid--4">
+      {% for collection in collections limit: section.settings.count %}
+        <a class="card" href="{{ collection.url }}" style="text-align:center; padding:24px;">
+          <span style="font-size:2.2rem;">{{ collection.emoji }}</span>
+          <h3 style="margin-top:8px;">{{ collection.title }}</h3>
+          <p class="muted" style="font-size:.85rem;">{{ collection.count }} منتج</p>
+        </a>
+      {% else %}
+        <p class="muted">لا توجد تصنيفات بعد.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "شبكة التصنيفات",
+  "settings": [
+    { "id": "heading", "type": "text",   "label": "العنوان", "default": "تسوق حسب التصنيف" },
+    { "id": "count",   "type": "number", "label": "العدد",   "default": 8 }
+  ]
+}
+{% endschema %}

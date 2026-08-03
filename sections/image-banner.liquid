@@ -1,0 +1,39 @@
+{% comment %}
+  بانر ترويجي بلون خلفية قابل للتخصيص: عنوان، نص، وزر إجراء.
+
+  المتغيرات المستخدمة:
+  | المتغير                        | الوصف                       |
+  |--------------------------------|-----------------------------|
+  | section.settings.bg_color      | لون خلفية البانر           |
+  | section.settings.title         | العنوان                    |
+  | section.settings.text          | النص                       |
+  | section.settings.button_label  | نص الزر                    |
+  | section.settings.button_url    | وجهة رابط الزر             |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<section class="section">
+  <div class="container">
+    <div style="background:{{ section.settings.bg_color }}; border-radius:var(--radius); padding:48px 32px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;">
+      <div>
+        <h2 style="font-size:1.6rem;">{{ section.settings.title }}</h2>
+        <p class="muted" style="margin-top:6px;">{{ section.settings.text }}</p>
+      </div>
+      <a class="btn" href="{{ section.settings.button_url }}">{{ section.settings.button_label }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "بانر ترويجي",
+  "settings": [
+    { "id": "title",        "type": "text",  "label": "العنوان",   "default": "عروض نهاية الأسبوع 🎉" },
+    { "id": "text",         "type": "text",  "label": "النص",      "default": "خصومات حتى 50% على تشكيلة مختارة" },
+    { "id": "button_label", "type": "text",  "label": "نص الزر",   "default": "اكتشف العروض" },
+    { "id": "button_url",   "type": "url",   "label": "رابط الزر", "default": "/collections/sale" },
+    { "id": "bg_color",     "type": "color", "label": "لون الخلفية","default": "#FEF3C7" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+{% comment %}
+  رأس المتجر (الهيدر): الشعار، قائمة التنقّل، وأيقونتا البحث والسلة مع عدّاد العناصر.
+
+  المتغيرات المستخدمة:
+  | المتغير                    | الوصف                                        |
+  |----------------------------|----------------------------------------------|
+  | section.settings.logo_text | نص الشعار (يستخدم اسم المتجر إن كان فارغاً)   |
+  | shop.name                  | اسم المتجر (قيمة افتراضية للشعار)             |
+  | section.settings.menu      | عناصر القائمة بصيغة اسم|رابط مفصولة بفواصل    |
+  | cart.count                 | عدد العناصر في السلة (يظهر كشارة فوق الأيقونة)|
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<header style="border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:10;">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding-top:14px; padding-bottom:14px;">
+    <a href="/" style="font-size:1.3rem; font-weight:800; color:var(--brand);">{{ section.settings.logo_text | default: shop.name }}</a>
+    <nav style="display:flex; gap:20px; font-weight:500;">
+      {% assign items = section.settings.menu | split: "," %}
+      {% for item in items %}
+        {% assign parts = item | split: "|" %}
+        <a href="{{ parts | last }}">{{ parts | first }}</a>
+      {% endfor %}
+    </nav>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a href="/search" title="بحث">🔍</a>
+      <a href="/cart" title="السلة" style="position:relative;">
+        🛒
+        {% if cart.count > 0 %}
+          <span style="position:absolute; top:-8px; inset-inline-end:-10px; background:var(--accent); color:#fff; border-radius:999px; font-size:.7rem; padding:1px 6px;">{{ cart.count }}</span>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "الهيدر",
+  "settings": [
+    { "id": "logo_text", "type": "text", "label": "نص الشعار", "default": "" },
+    { "id": "menu",      "type": "textarea", "label": "القائمة (اسم|رابط مفصولة بفواصل)", "default": "الرئيسية|/,المنتجات|/collections,من نحن|/pages/about,تواصل معنا|/contact" }
+  ]
+}
+{% endschema %}

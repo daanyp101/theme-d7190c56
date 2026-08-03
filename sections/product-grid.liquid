@@ -1,0 +1,64 @@
+{% comment %}
+  شبكة المنتجات: تعرض المنتجات (products) كبطاقات مع السعر وشارة التخفيض وزر الإضافة للسلة.
+
+  المتغيرات المستخدمة:
+  | المتغير                      | الوصف                                        |
+  |------------------------------|----------------------------------------------|
+  | section.settings.heading     | عنوان القسم                                  |
+  | section.settings.count       | أقصى عدد منتجات معروضة (limit)               |
+  | section.settings.link_label  | نص رابط "المزيد" (يظهر إن لم يكن فارغاً)     |
+  | section.settings.link_url    | وجهة رابط "المزيد"                           |
+  | products                     | قائمة المنتجات المتكرَّر عليها               |
+  | product.url                  | رابط صفحة المنتج                             |
+  | product.color                | لون خلفية الصورة المصغّرة (افتراضي فاتح)     |
+  | product.emoji                | أيقونة المنتج                                |
+  | product.compare_price        | السعر قبل الخصم (يفعّل شارة التخفيض)         |
+  | product.title                | اسم المنتج                                   |
+  | product.price                | السعر الحالي                                 |
+  | shop.currency                | عملة المتجر                                  |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<section class="section">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <h2 class="section__title" style="margin:0;">{{ section.settings.heading }}</h2>
+      {% if section.settings.link_label != "" %}
+        <a href="{{ section.settings.link_url }}" style="color:var(--brand); font-weight:600;">{{ section.settings.link_label }} ←</a>
+      {% endif %}
+    </div>
+    <div class="grid grid--4">
+      {% for product in products limit: section.settings.count %}
+        <article class="card">
+          <a href="{{ product.url }}">
+            <div class="thumb" style="background:{{ product.color | default: '#f1f5f9' }};">{{ product.emoji }}</div>
+          </a>
+          <div style="padding:14px;">
+            {% if product.compare_price %}<span class="badge badge--sale">تخفيض</span>{% endif %}
+            <h3 style="font-size:1rem; margin-top:4px;"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+            <p style="margin-top:6px;">
+              <span class="price">{{ product.price }} {{ shop.currency }}</span>
+              {% if product.compare_price %}<span class="price--old" style="margin-inline-start:6px;">{{ product.compare_price }}</span>{% endif %}
+            </p>
+            <button class="btn" style="width:100%; margin-top:10px; font-size:.9rem;">أضف للسلة</button>
+          </div>
+        </article>
+      {% else %}
+        <p class="muted">لا توجد منتجات بعد.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "شبكة المنتجات",
+  "settings": [
+    { "id": "heading",    "type": "text",   "label": "العنوان",      "default": "منتجاتنا المميزة" },
+    { "id": "count",      "type": "number", "label": "عدد المنتجات", "default": 8 },
+    { "id": "link_label", "type": "text",   "label": "نص رابط المزيد","default": "عرض الكل" },
+    { "id": "link_url",   "type": "url",    "label": "رابط المزيد",  "default": "/collections" }
+  ]
+}
+{% endschema %}

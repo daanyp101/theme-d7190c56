@@ -1,0 +1,95 @@
+{
+  "general": {
+    "search": "Search",
+    "cart": "Cart",
+    "account": "Account",
+    "login": "Log in",
+    "logout": "Log out",
+    "register": "Register",
+    "home": "Home",
+    "menu": "Menu",
+    "close": "Close",
+    "loading": "Loading...",
+    "currency": "EGP"
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "buy_now": "Buy now",
+    "out_of_stock": "Out of stock",
+    "in_stock": "In stock",
+    "sale": "Sale",
+    "price": "Price",
+    "quantity": "Quantity",
+    "description": "Description",
+    "related_products": "Related products",
+    "sku": "SKU",
+    "share": "Share"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "total": "Total",
+    "checkout": "Checkout",
+    "continue_shopping": "Continue shopping",
+    "remove": "Remove",
+    "coupon": "Coupon code",
+    "apply": "Apply",
+    "shipping": "Shipping"
+  },
+  "collection": {
+    "title": "Collection",
+    "sort_by": "Sort by",
+    "filter": "Filter",
+    "no_products": "No products found",
+    "products_count": "Products count"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "contact_info": "Contact information",
+    "shipping_address": "Shipping address",
+    "payment": "Payment",
+    "place_order": "Place order",
+    "full_name": "Full name",
+    "phone": "Phone number",
+    "email": "Email",
+    "city": "City",
+    "address": "Address",
+    "notes": "Notes"
+  },
+  "account": {
+    "my_account": "My account",
+    "orders": "Orders",
+    "profile": "Profile",
+    "wishlist": "Wishlist",
+    "addresses": "Addresses",
+    "order_number": "Order number",
+    "order_status": "Order status",
+    "order_date": "Order date",
+    "no_orders": "You have no orders yet"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm password",
+    "forgot_password": "Forgot your password?",
+    "sign_in": "Sign in",
+    "sign_up": "Sign up",
+    "full_name": "Full name"
+  },
+  "footer": {
+    "rights_reserved": "All rights reserved",
+    "quick_links": "Quick links",
+    "about_us": "About us",
+    "contact_us": "Contact us",
+    "privacy_policy": "Privacy policy",
+    "terms": "Terms & conditions"
+  },
+  "messages": {
+    "added_to_cart": "Added to cart",
+    "error": "Something went wrong",
+    "success": "Done successfully",
+    "required_field": "This field is required",
+    "invalid_email": "Invalid email address"
+  }
+}

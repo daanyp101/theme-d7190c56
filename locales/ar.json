@@ -1,0 +1,95 @@
+{
+  "general": {
+    "search": "بحث",
+    "cart": "السلة",
+    "account": "حسابي",
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "register": "إنشاء حساب",
+    "home": "الرئيسية",
+    "menu": "القائمة",
+    "close": "إغلاق",
+    "loading": "جارٍ التحميل...",
+    "currency": "ج.م"
+  },
+  "product": {
+    "add_to_cart": "أضف إلى السلة",
+    "buy_now": "اشترِ الآن",
+    "out_of_stock": "غير متوفر",
+    "in_stock": "متوفر",
+    "sale": "تخفيض",
+    "price": "السعر",
+    "quantity": "الكمية",
+    "description": "الوصف",
+    "related_products": "منتجات ذات صلة",
+    "sku": "رمز المنتج",
+    "share": "مشاركة"
+  },
+  "cart": {
+    "title": "سلة التسوق",
+    "empty": "سلتك فارغة",
+    "subtotal": "المجموع الفرعي",
+    "total": "الإجمالي",
+    "checkout": "إتمام الشراء",
+    "continue_shopping": "متابعة التسوق",
+    "remove": "إزالة",
+    "coupon": "كوبون الخصم",
+    "apply": "تطبيق",
+    "shipping": "الشحن"
+  },
+  "collection": {
+    "title": "المجموعة",
+    "sort_by": "ترتيب حسب",
+    "filter": "تصفية",
+    "no_products": "لا توجد منتجات",
+    "products_count": "عدد المنتجات"
+  },
+  "checkout": {
+    "title": "إتمام الطلب",
+    "contact_info": "بيانات التواصل",
+    "shipping_address": "عنوان الشحن",
+    "payment": "الدفع",
+    "place_order": "تأكيد الطلب",
+    "full_name": "الاسم الكامل",
+    "phone": "رقم الهاتف",
+    "email": "البريد الإلكتروني",
+    "city": "المدينة",
+    "address": "العنوان",
+    "notes": "ملاحظات"
+  },
+  "account": {
+    "my_account": "حسابي",
+    "orders": "الطلبات",
+    "profile": "الملف الشخصي",
+    "wishlist": "المفضلة",
+    "addresses": "العناوين",
+    "order_number": "رقم الطلب",
+    "order_status": "حالة الطلب",
+    "order_date": "تاريخ الطلب",
+    "no_orders": "لا توجد طلبات بعد"
+  },
+  "auth": {
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirm_password": "تأكيد كلمة المرور",
+    "forgot_password": "نسيت كلمة المرور؟",
+    "sign_in": "تسجيل الدخول",
+    "sign_up": "إنشاء حساب",
+    "full_name": "الاسم الكامل"
+  },
+  "footer": {
+    "rights_reserved": "جميع الحقوق محفوظة",
+    "quick_links": "روابط سريعة",
+    "about_us": "من نحن",
+    "contact_us": "اتصل بنا",
+    "privacy_policy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام"
+  },
+  "messages": {
+    "added_to_cart": "تمت الإضافة إلى السلة",
+    "error": "حدث خطأ ما",
+    "success": "تمت العملية بنجاح",
+    "required_field": "هذا الحقل مطلوب",
+    "invalid_email": "البريد الإلكتروني غير صالح"
+  }
+}

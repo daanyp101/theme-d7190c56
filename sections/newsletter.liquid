@@ -1,0 +1,34 @@
+{% comment %}
+  النشرة البريدية: عنوان ونص ونموذج اشتراك بالبريد الإلكتروني يُرسل إلى /newsletter.
+
+  المتغيرات المستخدمة:
+  | المتغير                        | الوصف           |
+  |--------------------------------|-----------------|
+  | section.settings.heading       | عنوان القسم    |
+  | section.settings.text          | النص التوضيحي  |
+  | section.settings.button_label  | نص زر الاشتراك |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<section class="section">
+  <div class="container" style="max-width:640px; text-align:center;">
+    <h2 class="section__title">{{ section.settings.heading }}</h2>
+    <p class="muted">{{ section.settings.text }}</p>
+    <form method="post" action="/newsletter" style="display:flex; gap:10px; margin-top:20px;">
+      <input type="email" name="email" placeholder="بريدك الإلكتروني" required>
+      <button class="btn" type="submit">{{ section.settings.button_label }}</button>
+    </form>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "النشرة البريدية",
+  "settings": [
+    { "id": "heading",      "type": "text", "label": "العنوان", "default": "اشترك في نشرتنا" },
+    { "id": "text",         "type": "text", "label": "النص",    "default": "كن أول من يعرف عن العروض والمنتجات الجديدة" },
+    { "id": "button_label", "type": "text", "label": "نص الزر", "default": "اشترك" }
+  ]
+}
+{% endschema %}

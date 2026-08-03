@@ -1,0 +1,41 @@
+{% comment %}
+  شريط المميزات: أربع مزايا، كل واحدة بأيقونة وعنوان ونص قصير.
+
+  المتغيرات المستخدمة:
+  | المتغير                              | الوصف                          |
+  |--------------------------------------|--------------------------------|
+  | section.settings.icon1..icon4        | أيقونة كل ميزة (إيموجي)        |
+  | section.settings.title1..title4      | عنوان كل ميزة                 |
+  | section.settings.text1..text4        | نص وصف كل ميزة                |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+<section style="border-block:1px solid var(--line); padding:24px 0;">
+  <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; text-align:center;">
+    <div><span style="font-size:1.6rem;">{{ section.settings.icon1 }}</span><p style="font-weight:700;">{{ section.settings.title1 }}</p><p class="muted" style="font-size:.9rem;">{{ section.settings.text1 }}</p></div>
+    <div><span style="font-size:1.6rem;">{{ section.settings.icon2 }}</span><p style="font-weight:700;">{{ section.settings.title2 }}</p><p class="muted" style="font-size:.9rem;">{{ section.settings.text2 }}</p></div>
+    <div><span style="font-size:1.6rem;">{{ section.settings.icon3 }}</span><p style="font-weight:700;">{{ section.settings.title3 }}</p><p class="muted" style="font-size:.9rem;">{{ section.settings.text3 }}</p></div>
+    <div><span style="font-size:1.6rem;">{{ section.settings.icon4 }}</span><p style="font-weight:700;">{{ section.settings.title4 }}</p><p class="muted" style="font-size:.9rem;">{{ section.settings.text4 }}</p></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "شريط المميزات",
+  "settings": [
+    { "id": "icon1",  "type": "text", "label": "أيقونة 1", "default": "🚚" },
+    { "id": "title1", "type": "text", "label": "عنوان 1",  "default": "شحن سريع" },
+    { "id": "text1",  "type": "text", "label": "نص 1",     "default": "توصيل لكل المحافظات" },
+    { "id": "icon2",  "type": "text", "label": "أيقونة 2", "default": "🔒" },
+    { "id": "title2", "type": "text", "label": "عنوان 2",  "default": "دفع آمن" },
+    { "id": "text2",  "type": "text", "label": "نص 2",     "default": "بطاقات أو عند الاستلام" },
+    { "id": "icon3",  "type": "text", "label": "أيقونة 3", "default": "↩️" },
+    { "id": "title3", "type": "text", "label": "عنوان 3",  "default": "إرجاع مجاني" },
+    { "id": "text3",  "type": "text", "label": "نص 3",     "default": "خلال 14 يوم" },
+    { "id": "icon4",  "type": "text", "label": "أيقونة 4", "default": "💬" },
+    { "id": "title4", "type": "text", "label": "عنوان 4",  "default": "دعم متواصل" },
+    { "id": "text4",  "type": "text", "label": "نص 4",     "default": "خدمة عملاء 24/7" }
+  ]
+}
+{% endschema %}

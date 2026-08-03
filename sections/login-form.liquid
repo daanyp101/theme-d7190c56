@@ -1,0 +1,39 @@
+{% comment %}
+  يعرض هذا القسم نموذج تسجيل الدخول: حقول البريد وكلمة المرور تُرسل إلى /account/login.
+
+  المتغيرات المستخدمة:
+  | المتغير                       | الوصف          |
+  |-------------------------------|----------------|
+  | section.settings.heading      | عنوان النموذج  |
+  | section.settings.button_label | نص زر الدخول   |
+
+  ملاحظة: النموذج يُرسل (POST) الحقلين email وpassword إلى /account/login.
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section class="section">
+  <div class="container" style="max-width:440px;">
+    <div class="card" style="padding:32px;">
+      <h1 class="section__title" style="text-align:center;">{{ section.settings.heading }}</h1>
+      <form method="post" action="/account/login" style="display:grid; gap:14px;">
+        <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+        <input type="password" name="password" placeholder="كلمة المرور" required>
+        <a href="/account/forgot" class="muted" style="font-size:.88rem;">نسيت كلمة المرور؟</a>
+        <button class="btn" type="submit" style="padding:13px;">{{ section.settings.button_label }}</button>
+      </form>
+      <p class="muted" style="text-align:center; margin-top:18px; font-size:.92rem;">
+        ليس لديك حساب؟ <a href="/account/register" style="color:var(--brand); font-weight:600;">أنشئ حساباً</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "تسجيل الدخول",
+  "settings": [
+    { "id": "heading",      "type": "text", "label": "العنوان", "default": "تسجيل الدخول" },
+    { "id": "button_label", "type": "text", "label": "نص الزر", "default": "دخول" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+{% comment %}
+  يعرض هذا القسم رأس صفحة التصنيف (مسار التنقّل، اسم التصنيف، وعدد المنتجات فيه).
+
+  المتغيرات المستخدمة:
+  | المتغير             | الوصف                        |
+  |---------------------|------------------------------|
+  | collection.title    | اسم التصنيف                  |
+  | collection.emoji    | رمز/أيقونة التصنيف           |
+  | collection.count    | عدد المنتجات في التصنيف       |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+<section style="padding:40px 0 8px;">
+  <div class="container">
+    <p class="muted" style="font-size:.9rem;"><a href="/">الرئيسية</a> / <a href="/collections">التصنيفات</a> / {{ collection.title }}</p>
+    <h1 style="margin-top:8px;">{{ collection.emoji }} {{ collection.title }}</h1>
+    <p class="muted" style="margin-top:4px;">{{ collection.count }} منتج</p>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "رأس التصنيف", "settings": [] }
+{% endschema %}

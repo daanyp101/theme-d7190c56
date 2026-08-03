@@ -1,0 +1,32 @@
+{% comment %}
+  شريط إعلانات علوي بنص قصير ورابط اختياري (يظهر فقط إذا كان النص غير فارغ).
+
+  المتغيرات المستخدمة:
+  | المتغير                      | الوصف                                    |
+  |------------------------------|------------------------------------------|
+  | section.settings.text        | نص الإعلان (الشريط يظهر فقط إن لم يكن فارغاً)|
+  | section.settings.link_label  | نص الرابط (يظهر إن لم يكن فارغاً)        |
+  | section.settings.link_url    | وجهة الرابط                              |
+
+  الإعدادات (settings) معرّفة في كتلة «schema» بالأسفل.
+{% endcomment %}
+
+{% if section.settings.text != "" %}
+<div style="background:var(--text); color:#fff; text-align:center; padding:8px 16px; font-size:.9rem;">
+  {{ section.settings.text }}
+  {% if section.settings.link_label != "" %}
+    <a href="{{ section.settings.link_url }}" style="color:var(--accent); font-weight:700; margin-inline-start:8px;">{{ section.settings.link_label }}</a>
+  {% endif %}
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "شريط الإعلانات",
+  "settings": [
+    { "id": "text",       "type": "text", "label": "النص",         "default": "شحن مجاني للطلبات فوق 500 جنيه 🚚" },
+    { "id": "link_label", "type": "text", "label": "نص الرابط",    "default": "تسوق الآن" },
+    { "id": "link_url",   "type": "url",  "label": "الرابط",       "default": "/collections" }
+  ]
+}
+{% endschema %}

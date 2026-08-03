@@ -1,0 +1,9 @@
+{
+  "settings": [
+    { "id": "brand_color",  "type": "color", "label": "اللون الأساسي",   "default": "#0EA5E9" },
+    { "id": "accent_color", "type": "color", "label": "لون التمييز",     "default": "#F59E0B" },
+    { "id": "text_color",   "type": "color", "label": "لون النصوص",      "default": "#0f172a" },
+    { "id": "bg_color",     "type": "color", "label": "لون الخلفية",     "default": "#ffffff" },
+    { "id": "radius",       "type": "number","label": "استدارة الحواف",  "default": 12 }
+  ]
+}
